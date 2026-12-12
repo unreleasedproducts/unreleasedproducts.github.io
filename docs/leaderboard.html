@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Elo leaderboard for seven language models across 100 Mafia and 100 Avalon games, with 95% intervals and win rates by side." />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Social Lens · Model leaderboard" />
+  <meta property="og:description" content="Elo ratings for seven language models in Mafia and Avalon, with uncertainty intervals." />
+  <meta property="og:type" content="website" />
+  <title>Social Lens · Leaderboard</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=ui-4" />
+  <script type="module" src="./leaderboard.js?v=ui-4"></script>
+</head>
+<body>
+  <a class="skip" href="#leaderboard">Skip to leaderboard</a>
+  <header class="topbar">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="sl-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient></defs><g class="blades"><path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/></g><path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#0a0f1d"/><circle cx="32" cy="32" r="29.2" fill="none" stroke="url(#sl-g)" stroke-width="1.2" opacity=".55"/><g class="seats"><circle cx="44.67" cy="5.69" r="3.6" fill="#338ced" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="60.47" cy="25.5" r="3.6" fill="#e76624" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="54.83" cy="50.21" r="3.6" fill="#00a888" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="32" cy="61.2" r="3.6" fill="#d28e05" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="9.17" cy="50.21" r="3.6" fill="#e24d8b" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="3.53" cy="25.5" r="3.6" fill="#0aac23" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="19.33" cy="5.69" r="3.6" fill="#9887ef" stroke="#0a0f1d" stroke-width="1.6"/></g><path class="eye" d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#eef2ff"/><circle class="iris" cx="32" cy="32" r="3.3" fill="#38d9f5"/><circle cx="32" cy="32" r="1.5" fill="#0a0f1d"/></svg><span class="brand-name"><span class="brand-word">Social</span> <strong>Lens</strong></span></a>
+    <nav aria-label="Site"><span class="release">Dataset 0.0.1</span><a href="https://github.com/unreleasedproducts/unreleasedproducts.github.io">GitHub</a><a href="#method">How ratings work</a></nav>
+  </header>
+  <main>
+    <nav class="view-tabs" aria-label="Archive views">
+      <a href="./leaderboard.html" aria-current="page">Leaderboard</a><a href="./">Replays</a><a href="./metrics.html">Metrics</a><a href="./data.html">Data &amp; API</a>
+    </nav>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MODEL LEADERBOARD</p>
+        <h1>Who reads <span class="hl">the room</span> best?</h1>
+        <p>Elo ratings for seven language models across 100 Mafia and 100 Avalon games. Every rating and interval comes from the paper’s published results.</p>
+      </div>
+      <div class="intro-actions">
+        <button id="download-csv" type="button" class="primary">Download CSV</button>
+        <a class="button-link" href="./data/metrics.json" download>Download JSON</a>
+      </div>
+    </section>
+    <p id="lb-error" class="error" role="alert" hidden></p>
+    <div id="lb-leaders" class="lb-leaders" aria-live="polite"></div>
+
+    <section id="leaderboard" class="panel lb-panel" tabindex="-1" aria-busy="true" aria-labelledby="lb-title">
+      <div class="lb-toolbar">
+        <div>
+          <p class="eyebrow">RANKED BY ELO</p>
+          <h2 id="lb-title">Mafia leaderboard</h2>
+        </div>
+        <div class="tabs lb-game-tabs" role="group" aria-label="Game">
+          <button type="button" data-kind="mafia" aria-pressed="true">Mafia <span>100 games</span></button><button type="button" data-kind="avalon" aria-pressed="false">Avalon <span>100 games</span></button>
+        </div>
+      </div>
+      <p id="lb-balance" class="lb-balance"></p>
+      <div class="lb-table-wrap" role="region" aria-label="Leaderboard table" tabindex="0">
+        <table class="lb-table">
+          <caption class="sr-only">Models ranked by Elo, with 95% intervals, win rates and sample sizes. Select a column heading to sort.</caption>
+          <thead id="lb-head"></thead>
+          <tbody id="lb-rows"><tr><td class="muted" colspan="10">Loading ratings…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="lb-scroll-hint" aria-hidden="true">Swipe the table sideways to see every column →</p>
+      <div class="lb-legend-notes">
+        <p><strong>Elo</strong> is relative within one game and centred on 1500. The bar shows the 95% interval; the dot is the estimate.</p>
+        <p><strong>Rank (UB)</strong> = 1 + the number of models whose whole interval is above this one. Models with the same Rank (UB) are not reliably separated.</p>
+        <p><strong>vs. role baseline</strong> = win rate minus the average win rate of the roles the model played. It removes the luck of the role draw.</p>
+      </div>
+      <p class="muted lb-hint">Select a row to see win rates for each role. Hover a value to see its interval and sample size.</p>
+    </section>
+
+    <section class="panel lb-panel" aria-labelledby="transfer-title">
+      <div class="lb-toolbar">
+        <div>
+          <p class="eyebrow">ACROSS BOTH GAMES</p>
+          <h2 id="transfer-title">Does skill carry over from Mafia to Avalon?</h2>
+        </div>
+        <p id="lb-spearman" class="lb-stat"></p>
+      </div>
+      <p class="muted">Each line joins a model’s Mafia rating (left) to its Avalon rating (right). Steep lines mean a model does much better in one game. Hover or focus a model to highlight it.</p>
+      <div class="lb-transfer">
+        <div>
+          <div id="lb-legend" class="lb-legend" role="group" aria-label="Highlight a model"></div>
+          <div id="lb-slope" class="lb-slope"></div>
+        </div>
+        <div class="metric-table-wrap" tabindex="0" role="region" aria-label="Rank in each game">
+          <table class="metric-table lb-rank-table">
+            <caption class="sr-only">Rank of each model in Mafia and Avalon</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Mafia</th><th scope="col">Avalon</th><th scope="col">Change</th></tr></thead>
+            <tbody id="lb-ranks"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted metric-caption">The brighter line marks 1500, the field mean. Both games are centred on 1500, so the chart compares each model’s position relative to the field. Most intervals overlap, so small moves are not reliable.</p>
+    </section>
+
+    <section id="method" class="panel lb-panel" aria-labelledby="method-title">
+      <p class="eyebrow">READING THE RATINGS</p>
+      <h2 id="method-title">How the ratings work</h2>
+      <div class="lb-formula" aria-label="Elo update rule">
+        <div><span>Expected score</span><code>E = 1 / (1 + 10<sup>(R<sub>opp</sub> − R) / 400</sup>)</code></div>
+        <div><span>Update after a game</span><code>R ← R + 32 · mean(S − E)</code></div>
+        <div><span>S</span><code>1 if the model’s team won, else 0</code></div>
+      </div>
+      <div class="method-grid">
+        <div><h3>Solo Elo, as in the paper</h3><p>Each model starts at 1500. After each game, its rating changes by the mean of its pairwise Elo updates (K = 32, scale 400). Ratings are then recentred so the seven models average 1500 in each game.</p></div>
+        <div><h3>Uncertainty</h3><p>The intervals are 95% bootstrap intervals from the paper’s results (1,000 resamples). With 100 games per type, most intervals overlap. Read the order as a guide, not a final verdict.</p></div>
+        <div><h3>Why sides matter</h3><p id="method-balance">Sides do not win equally often. A model that draws the stronger side more often gets an easier schedule. The side and role columns, and “vs. role baseline”, show this effect.</p></div>
+        <div><h3>Mixed tables</h3><p>Every game seats several models together. In Mafia, all seven models play in every game across nine seats, so some models fill two or three seats. In Avalon, five of the seven models play each game, so models have different game counts.</p></div>
+      </div>
+      <p class="muted metric-caption">Source: <span id="lb-source">data/metrics.json</span>. The browser loads saved results; it does not call any model.</p>
+    </section>
+    <footer>Social Lens <span>Seven models. Two games. A shared record.</span><a href="./data.html">Use the data</a></footer>
+  </main>
+  <div id="lb-tooltip" class="lb-tooltip" role="tooltip" hidden></div>
+  <noscript>This leaderboard needs JavaScript. <a href="./data/metrics.json">Download the metrics JSON</a> to see the ratings.</noscript>
+</body>
+</html>

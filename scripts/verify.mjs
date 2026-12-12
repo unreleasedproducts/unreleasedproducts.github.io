@@ -114,6 +114,17 @@ for (const file of [
   "styles.css",
   "app.js",
   "replay.js",
+  "models.js",
+  "metrics.html",
+  "metrics.js",
+  "metrics-data.js",
+  "leaderboard.html",
+  "leaderboard.js",
+  "leaderboard-data.js",
+  "data.html",
+  "data-page.js",
+  "favicon.svg",
+  "logo.svg",
   ".nojekyll",
 ])
   await stat(new URL(file, root));

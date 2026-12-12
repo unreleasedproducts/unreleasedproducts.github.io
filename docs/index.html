@@ -8,50 +8,69 @@
       content="Replay 200 Mafia and Avalon games played by seven language models. Explore conversations, votes, private roles, and recorded belief surveys."
     />
     <meta name="color-scheme" content="light" />
-    <title>Social Observatory · Game archive</title>
-    <link rel="stylesheet" href="./styles.css?v=checkpoint-1" />
-    <script type="module" src="./app.js?v=checkpoint-1"></script>
+    <meta property="og:title" content="Social Lens · Mafia and Avalon game archive" />
+    <meta property="og:description" content="Replay 200 social deduction games played by seven language models, with private roles and belief surveys." />
+    <meta property="og:type" content="website" />
+    <title>Social Lens · Game archive</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=ui-4" />
+    <script type="module" src="./app.js?v=ui-4"></script>
   </head>
   <body>
     <a class="skip" href="#replay">Skip to replay</a>
     <header class="topbar">
       <a class="brand" href="./"
-        ><span class="brand-icon" aria-hidden="true">◈</span> Social
-        <strong>Observatory</strong></a
+        ><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="sl-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient></defs><g class="blades"><path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/></g><path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#0a0f1d"/><circle cx="32" cy="32" r="29.2" fill="none" stroke="url(#sl-g)" stroke-width="1.2" opacity=".55"/><g class="seats"><circle cx="44.67" cy="5.69" r="3.6" fill="#338ced" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="60.47" cy="25.5" r="3.6" fill="#e76624" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="54.83" cy="50.21" r="3.6" fill="#00a888" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="32" cy="61.2" r="3.6" fill="#d28e05" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="9.17" cy="50.21" r="3.6" fill="#e24d8b" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="3.53" cy="25.5" r="3.6" fill="#0aac23" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="19.33" cy="5.69" r="3.6" fill="#9887ef" stroke="#0a0f1d" stroke-width="1.6"/></g><path class="eye" d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#eef2ff"/><circle class="iris" cx="32" cy="32" r="3.3" fill="#38d9f5"/><circle cx="32" cy="32" r="1.5" fill="#0a0f1d"/></svg><span class="brand-name"><span class="brand-word">Social</span> <strong>Lens</strong></span></a
       >
       <nav aria-label="Site">
         <span class="release">Dataset 0.0.1</span
         ><a
           href="https://github.com/unreleasedproducts/unreleasedproducts.github.io"
           >GitHub</a
+        ><button id="guide-button" class="quiet" aria-controls="quickstart">Quick start</button
         ><button id="about-button" class="quiet">About the data</button>
       </nav>
     </header>
     <main>
       <nav class="view-tabs" aria-label="Archive views">
-        <a href="./" aria-current="page">Replays</a>
-        <a href="./metrics.html">Metrics</a>
+        <a href="./leaderboard.html">Leaderboard<span class="new-badge">NEW</span></a
+        ><a href="./" aria-current="page">Replays</a
+        ><a href="./metrics.html">Metrics</a
+        ><a href="./data.html">Data &amp; API</a>
       </nav>
-      <section class="intro">
-        <div>
+      <section class="intro hero">
+        <div class="hero-copy">
           <p class="eyebrow">THE SOCIAL DEDUCTION ARCHIVE</p>
-          <h1>Watch models read the room.</h1>
+          <h1>Watch models <span class="hl">read the room.</span></h1>
           <p>
-            Follow the conversation. Trace the votes. See how beliefs change.
+            Seven language models sit at one table. Follow the conversation, trace the votes, and see how beliefs change.
           </p>
+          <div class="totals" aria-label="Dataset totals">
+            <div><strong>200</strong><span>recorded games</span></div>
+            <div><strong>7</strong><span>language models</span></div>
+            <div><strong>107,920</strong><span>belief surveys</span></div>
+          </div>
         </div>
-        <div class="totals" aria-label="Dataset totals">
-          <div><strong>200</strong><span>recorded games</span></div>
-          <div><strong>7</strong><span>language models</span></div>
-          <div><strong>107,920</strong><span>belief surveys</span></div>
+        <div class="hero-table" aria-hidden="true"><svg viewBox="0 0 480 330" role="presentation" focusable="false"><defs><radialGradient id="ht-felt" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#18234a"/><stop offset=".7" stop-color="#0d1430"/><stop offset="1" stop-color="#090e20"/></radialGradient><linearGradient id="ht-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient><linearGradient id="ht-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2a52"/><stop offset="1" stop-color="#121a36"/></linearGradient><filter id="ht-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><marker id="ht-arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5f7e"/></marker><marker id="ht-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2fe0b0"/></marker></defs><ellipse cx="240" cy="168" rx="158" ry="98" fill="url(#ht-rim)" opacity=".35" filter="url(#ht-glow)"/><ellipse cx="240" cy="168" rx="150" ry="92" fill="url(#ht-felt)" stroke="url(#ht-rim)" stroke-width="1.6"/><ellipse cx="240" cy="168" rx="118" ry="70" fill="none" stroke="#6d7cff" stroke-opacity=".22" stroke-dasharray="2 7"/><g transform="translate(178 172) rotate(-14)"><rect x="-14" y="-20" width="28" height="40" rx="5" fill="url(#ht-card)" stroke="#6d7cff" stroke-opacity=".55"/><text x="0" y="6" text-anchor="middle" fill="#8f9cff" font-size="17" font-weight="700" font-family="Inter, -apple-system, sans-serif">?</text></g><g transform="translate(302 172) rotate(12)"><rect x="-14" y="-20" width="28" height="40" rx="5" fill="url(#ht-card)" stroke="#6d7cff" stroke-opacity=".55"/><text x="0" y="6" text-anchor="middle" fill="#8f9cff" font-size="17" font-weight="700" font-family="Inter, -apple-system, sans-serif">?</text></g><g class="hero-lens" transform="translate(240 168) scale(1.05)"><svg x="-32" y="-32" width="64" height="64" viewBox="0 0 64 64" overflow="visible"><defs><linearGradient id="hl-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient></defs><g class="blades"><path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" fill="url(#hl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/></g><path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#0a0f1d"/><circle cx="32" cy="32" r="29.2" fill="none" stroke="url(#hl-g)" stroke-width="1.2" opacity=".55"/><g class="seats"><circle cx="44.67" cy="5.69" r="3.6" fill="#338ced" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="60.47" cy="25.5" r="3.6" fill="#e76624" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="54.83" cy="50.21" r="3.6" fill="#00a888" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="32" cy="61.2" r="3.6" fill="#d28e05" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="9.17" cy="50.21" r="3.6" fill="#e24d8b" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="3.53" cy="25.5" r="3.6" fill="#0aac23" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="19.33" cy="5.69" r="3.6" fill="#9887ef" stroke="#0a0f1d" stroke-width="1.6"/></g><path class="eye" d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#eef2ff"/><circle class="iris" cx="32" cy="32" r="3.3" fill="#38d9f5"/><circle cx="32" cy="32" r="1.5" fill="#0a0f1d"/></svg></g><path class="vote accuse" d="M245.55 65.4Q267.07 163.88 312.23 259.8" marker-end="url(#ht-arrow-a)" style="animation-delay:0s"/><path class="vote trust" d="M78.78 195.1Q240 186.51 401.22 195.1" marker-end="url(#ht-arrow-t)" style="animation-delay:1.5s"/><path class="vote accuse" d="M368.93 103.27Q261.71 179.54 175.19 265.05" marker-end="url(#ht-arrow-a)" style="animation-delay:3s"/><path class="vote accuse" d="M111.07 103.27Q218.29 179.54 304.81 265.05" marker-end="url(#ht-arrow-a)" style="animation-delay:4.5s"/><path class="vote trust" d="M403.76 185.2Q300.84 135.66 253.95 61.94" marker-end="url(#ht-arrow-t)" style="animation-delay:0.8s"/><path class="vote accuse" d="M158.55 257.39Q164.14 179.54 106.29 108.37" marker-end="url(#ht-arrow-a)" style="animation-delay:2.3s"/><circle class="seat-ring" cx="240" cy="40" r="27" fill="none" stroke="#338ced" stroke-width="2" style="animation-delay:0s;filter:drop-shadow(0 0 6px #338ced)"/><circle cx="240" cy="40" r="21" fill="#338ced" fill-opacity=".22" stroke="#338ced" stroke-width="2.2"/><circle cx="240" cy="40" r="16" fill="#0b1124"/><text class="seat-initial" x="240" y="44.5" text-anchor="middle">GP</text><text class="seat-label" x="240" y="8" text-anchor="middle">GPT</text><circle class="seat-ring" cx="390.11" cy="88.19" r="27" fill="none" stroke="#e76624" stroke-width="2" style="animation-delay:1.4s;filter:drop-shadow(0 0 6px #e76624)"/><circle cx="390.11" cy="88.19" r="21" fill="#e76624" fill-opacity=".22" stroke="#e76624" stroke-width="2.2"/><circle cx="390.11" cy="88.19" r="16" fill="#0b1124"/><text class="seat-initial" x="390.11" y="92.69" text-anchor="middle">CL</text><text class="seat-label" x="390.11" y="56.19" text-anchor="middle">Claude</text><circle class="seat-ring" cx="427.19" cy="196.48" r="27" fill="none" stroke="#00a888" stroke-width="2" style="animation-delay:2.8s;filter:drop-shadow(0 0 6px #00a888)"/><circle cx="427.19" cy="196.48" r="21" fill="#00a888" fill-opacity=".22" stroke="#00a888" stroke-width="2.2"/><circle cx="427.19" cy="196.48" r="16" fill="#0b1124"/><text class="seat-initial" x="427.19" y="200.98" text-anchor="middle">GE</text><text class="seat-label" x="427.19" y="237.48" text-anchor="middle">Gemini</text><circle class="seat-ring" cx="323.31" cy="283.32" r="27" fill="none" stroke="#d28e05" stroke-width="2" style="animation-delay:4.2s;filter:drop-shadow(0 0 6px #d28e05)"/><circle cx="323.31" cy="283.32" r="21" fill="#d28e05" fill-opacity=".22" stroke="#d28e05" stroke-width="2.2"/><circle cx="323.31" cy="283.32" r="16" fill="#0b1124"/><text class="seat-initial" x="323.31" y="287.82" text-anchor="middle">DS</text><text class="seat-label" x="323.31" y="324.32" text-anchor="middle">DeepSeek</text><circle class="seat-ring" cx="156.69" cy="283.32" r="27" fill="none" stroke="#e24d8b" stroke-width="2" style="animation-delay:5.6s;filter:drop-shadow(0 0 6px #e24d8b)"/><circle cx="156.69" cy="283.32" r="21" fill="#e24d8b" fill-opacity=".22" stroke="#e24d8b" stroke-width="2.2"/><circle cx="156.69" cy="283.32" r="16" fill="#0b1124"/><text class="seat-initial" x="156.69" y="287.82" text-anchor="middle">GL</text><text class="seat-label" x="156.69" y="324.32" text-anchor="middle">GLM</text><circle class="seat-ring" cx="52.81" cy="196.48" r="27" fill="none" stroke="#0aac23" stroke-width="2" style="animation-delay:7s;filter:drop-shadow(0 0 6px #0aac23)"/><circle cx="52.81" cy="196.48" r="21" fill="#0aac23" fill-opacity=".22" stroke="#0aac23" stroke-width="2.2"/><circle cx="52.81" cy="196.48" r="16" fill="#0b1124"/><text class="seat-initial" x="52.81" y="200.98" text-anchor="middle">MI</text><text class="seat-label" x="52.81" y="237.48" text-anchor="middle">MiMo</text><circle class="seat-ring" cx="89.89" cy="88.19" r="27" fill="none" stroke="#9887ef" stroke-width="2" style="animation-delay:8.4s;filter:drop-shadow(0 0 6px #9887ef)"/><circle cx="89.89" cy="88.19" r="21" fill="#9887ef" fill-opacity=".22" stroke="#9887ef" stroke-width="2.2"/><circle cx="89.89" cy="88.19" r="16" fill="#0b1124"/><text class="seat-initial" x="89.89" y="92.69" text-anchor="middle">MM</text><text class="seat-label" x="89.89" y="56.19" text-anchor="middle">MiniMax</text></svg></div>
+      </section>
+      <section id="quickstart" class="quickstart" aria-labelledby="quickstart-title">
+        <div class="quickstart-head">
+          <h2 id="quickstart-title">New here? Three steps to read a game.</h2>
+          <button id="quickstart-close" type="button" class="quiet">Hide guide</button>
         </div>
+        <ol class="quickstart-steps">
+          <li><span class="step-number" aria-hidden="true">1</span><div><strong>Pick a recording</strong><p>Choose Mafia or Avalon, then a game. Not sure where to start? Press <em>Random</em>.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">2</span><div><strong>Choose what you can see</strong><p><em>Spectator</em> hides roles. A <em>player view</em> adds that player’s secrets. <em>Researcher</em> shows everything.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">3</span><div><strong>Play, or stop at any moment</strong><p>Press Play or use the <kbd>←</kbd> <kbd>→</kbd> keys. Click any message to see every player’s beliefs at that point.</p></div></li>
+        </ol>
+        <p class="quickstart-foot"><span class="legend-swatches" aria-hidden="true"><i class="swatch-good"></i><i class="swatch-evil"></i></span>Green-teal marks the town or good side; red marks mafia or evil. Each model keeps one colour on every page. <a href="./leaderboard.html">See how the models rank →</a></p>
       </section>
       <p id="error" class="error" role="alert" hidden></p>
       <div class="workspace">
         <aside class="archive panel" aria-label="Game archive">
           <div class="archive-head">
-            <h2>Recordings</h2>
-            <span id="game-count" class="count">200</span>
+            <h2>Recordings <span id="game-count" class="count">200</span></h2>
+            <button id="random-game" type="button" class="random-button" title="Open a random game from the list" aria-label="Open a random game"><span aria-hidden="true">⤨</span> Random</button>
           </div>
           <div class="tabs" role="group" aria-label="Game type">
             <button data-game="mafia" aria-pressed="true">
@@ -90,15 +109,20 @@
               <p class="eyebrow" id="game-subtitle">LOADING ARCHIVE</p>
               <h2 id="game-title">Select a recording</h2>
             </div>
-            <a id="download" class="quiet" hidden download>Download replay</a>
+            <div class="replay-actions"><button id="rules-button" type="button" class="quiet" disabled>Game rules</button><a id="download" class="quiet" hidden download>Download JSON</a></div>
           </div>
           <div id="game-meta" class="game-meta"></div>
           <div class="perspective-row">
-            <label for="perspective">Perspective</label
-            ><select id="perspective" disabled>
-              <option value="spectator">Spectator · hidden roles</option>
-            </select>
+            <span id="perspective-label" class="perspective-label">Perspective</span>
+            <div class="perspective-switch" role="group" aria-labelledby="perspective-label">
+              <button type="button" data-view="spectator" aria-pressed="true" disabled>Spectator</button
+              ><button type="button" data-view="researcher" aria-pressed="false" disabled>Researcher</button
+              ><select id="perspective" aria-label="See the game as one player" disabled>
+                <option value="">Player view…</option>
+              </select>
+            </div>
           </div>
+          <p id="perspective-help" class="perspective-help">Public events only. Roles stay hidden. Click a player card to see the game through their eyes.</p>
           <div id="roster" class="roster"></div>
           <div class="playback">
             <nav
@@ -140,10 +164,10 @@
               ><label class="follow"
                 ><input id="follow" type="checkbox" checked /> Follow
                 playback</label
-              >
+              ><span class="shortcut-hint" aria-hidden="true"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> step</span>
             </div>
           </div>
-          <p class="checkpoint-hint">Click a message to inspect everyone’s surveys and perceived roles at that point.</p>
+          <p class="checkpoint-hint"><strong>Tip:</strong> click any message to inspect every player’s surveys and perceived roles at that point.</p>
           <div
             id="transcript"
             class="transcript"
@@ -152,7 +176,7 @@
             <div class="empty">
               <span aria-hidden="true">◈</span>
               <h3>Every decision leaves a trace.</h3>
-              <p>Choose a game to start exploring.</p>
+              <p>Choose a game to start exploring, or press Random.</p>
             </div>
           </div>
         </section>
@@ -187,8 +211,8 @@
         </aside>
       </div>
       <footer>
-        Social Observatory <span>Seven models. Two games. A shared record.</span
-        ><a href="./data/manifest.json">Dataset manifest</a>
+        Social Lens <span>Seven models. Two games. A shared record.</span
+        ><a href="./leaderboard.html">Leaderboard</a><a href="./data.html">Use the data</a><a href="./data/manifest.json">Dataset manifest</a>
       </footer>
     </main>
     <dialog id="message-detail" aria-labelledby="detail-title">
@@ -218,6 +242,15 @@
           </section>
         </div>
       </div>
+    </dialog>
+    <dialog id="rules" aria-labelledby="rules-title">
+      <form method="dialog">
+        <button class="close" aria-label="Close game rules">Close</button>
+      </form>
+      <p class="eyebrow" id="rules-eyebrow">GAME RULES</p>
+      <h2 id="rules-title">How this game is played</h2>
+      <p class="muted">Rules recorded with this game · prompt version <span id="rules-version"></span>.</p>
+      <div id="rules-body" class="rules-body"></div>
     </dialog>
     <dialog id="about">
       <form method="dialog">

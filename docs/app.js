@@ -11,7 +11,8 @@ import {
   voteTally,
   checkpointSurveys,
   perceivedRoleComparison,
-} from "./replay.js?v=checkpoint-1";
+} from "./replay.js?v=ui-4";
+import { modelColor, sideOf } from "./models.js?v=ui-4";
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value = "") =>
@@ -41,6 +42,24 @@ const name = (id) =>
   id ||
   "Abstain";
 const player = (id) => game?.players.find((p) => p.id === id);
+const avatar = (p, size = "") =>
+  `<span class="avatar ${size}" style="--model:${modelColor(p.model)}" aria-hidden="true">${esc(p.name.slice(0, 2).toUpperCase())}</span>`;
+const roleChip = (role) =>
+  `<span class="role-chip ${sideOf(role)}">${esc(roleName(role))}</span>`;
+// Colour cue for moderator events: who won, mission success or failure, eliminations.
+function eventTone(event) {
+  if (event.type === "result") return sideOf(event.winner);
+  if (event.type === "mission-result") return event.fails > 0 ? "evil" : "good";
+  if (["elimination", "night-elimination"].includes(event.type)) return "out";
+  if (event.type === "phase") {
+    const text = String(event.text || "").toLowerCase();
+    if (text.startsWith("night")) return "night";
+    if (text.startsWith("day")) return "day";
+    if (text.startsWith("voting")) return "vote";
+    if (text.includes("mission")) return "mission";
+  }
+  return "";
+}
 
 async function fetchJSON(path) {
   const response = await fetch(new URL(path, import.meta.url));
@@ -114,7 +133,7 @@ function renderList() {
           g,
         ) => `<button class="game-card" data-id="${g.id}" aria-current="${g.id === game?.id}">
     <span class="game-card-title">${title(g.game)} ${String(g.index).padStart(3, "0")}<span class="card-icon" aria-hidden="true">▷</span></span>
-    <small>${g.players} players · ${number(g.events)} events<br>${number(g.surveys)} surveys${outcome !== "all" || perspective === "researcher" ? ` · ${title(g.winner)} wins` : ""}</small></button>`,
+    <small>${g.players} players · ${number(g.events)} events<br>${number(g.surveys)} surveys</small>${outcome !== "all" || perspective === "researcher" ? `<span class="side-chip ${sideOf(g.winner)}">${title(g.winner)} wins</span>` : ""}</button>`,
       )
       .join("") || '<p class="muted">No recordings match your search.</p>';
 }
@@ -147,8 +166,10 @@ async function loadGame(
     "finish",
     "timeline",
     "perspective",
+    "rules-button",
   ])
     $(`#${id}`).disabled = true;
+  for (const button of document.querySelectorAll("[data-view]")) button.disabled = true;
   try {
     const loaded =
       gameCache.get(id) || (await fetchJSON(`./data/games/${id}.json`));
@@ -176,14 +197,13 @@ async function loadGame(
     $("#game-meta").innerHTML =
       `<span>${game.players.length} players</span><span>${number(game.calls)} model calls</span><span>${number(game.surveys)} belief surveys</span>`;
     $("#perspective").innerHTML =
-      '<option value="spectator">Spectator · hidden roles</option><option value="researcher">Researcher · all roles</option>' +
+      '<option value="">Player view…</option>' +
       game.players
         .map(
           (p) =>
-            `<option value="${esc(p.id)}">${esc(p.name)}’s perspective</option>`,
+            `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(modelName(p.model))}</option>`,
         )
         .join("");
-    $("#perspective").value = perspective;
     $("#respondent").innerHTML = game.players
       .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
       .join("");
@@ -192,6 +212,8 @@ async function loadGame(
     download.download = `${game.seed}-replay.json`;
     download.hidden = false;
     $("#perspective").disabled = false;
+    $("#rules-button").disabled = false;
+    for (const button of document.querySelectorAll("[data-view]")) button.disabled = false;
     $("#timeline").max = game.events.length;
     $("#timeline").disabled = false;
     const chapterField = game.game === "mafia" ? "day" : "mission";
@@ -258,9 +280,9 @@ function renderRoster() {
     .map(
       (
         p,
-      ) => `<button class="player ${deaths.has(p.id) ? "eliminated" : ""} ${p.id === perspective || p.id === speaker ? "selected" : ""}" data-player="${esc(p.id)}" aria-label="View ${esc(p.name)}’s perspective">
-    <span class="avatar">${esc(p.name.slice(0, 2).toUpperCase())}</span><span><strong>${esc(p.name)}</strong><small>${esc(modelName(p.model))}</small>
-    ${perspective === "researcher" || perspective === p.id ? `<small class="role">${esc(roleName(p.role))}</small>` : ""}${deaths.has(p.id) ? "<small>Eliminated</small>" : ""}</span></button>`,
+      ) => `<button class="player ${deaths.has(p.id) ? "eliminated" : ""} ${p.id === perspective ? "selected" : ""} ${p.id === speaker ? "speaking" : ""}" style="--model:${modelColor(p.model)}" data-player="${esc(p.id)}" aria-pressed="${p.id === perspective}" aria-label="View ${esc(p.name)}’s perspective (${esc(modelName(p.model))})${deaths.has(p.id) ? ", eliminated" : ""}">
+    ${avatar(p)}<span><strong>${esc(p.name)}</strong><small>${esc(modelName(p.model))}</small>
+    ${perspective === "researcher" || perspective === p.id || deaths.has(p.id) ? `<span class="player-tags">${perspective === "researcher" || perspective === p.id ? roleChip(p.role) : ""}${deaths.has(p.id) ? '<span class="out-chip">Eliminated</span>' : ""}</span>` : ""}</span></button>`,
     )
     .join("");
 }
@@ -287,13 +309,14 @@ function renderTranscript() {
     const phase =
       game.game === "mafia" ? `Day ${e.day || 1}` : `Mission ${e.mission || 1}`;
     const votes = e.ballots || e.votes || [];
-    return `<article data-event-position="${positions.get(e.id)}" class="event inspectable ${e.type === "speech" ? "" : "system"} ${e.visibility !== "public" ? "private" : ""} ${i === events.length - 1 ? "latest" : ""}">
-      <div class="event-head"><strong>${esc(e.player ? name(e.player) : "Game moderator")}</strong><small>${phase} · ${esc(title(e.type))}</small>
-      ${e.visibility !== "public" ? '<span class="tag">Private</span>' : ""}<small class="event-index">${esc(e.id)}</small></div>
+    const speaker = e.player ? player(e.player) || game.players.find((p) => p.name === e.player) : null;
+    const tone = eventTone(e);
+    return `<article data-event-position="${positions.get(e.id)}" class="event inspectable type-${esc(e.type)} ${e.type === "speech" ? "" : "system"} ${tone ? `tone-${tone}` : ""} ${e.visibility !== "public" ? "private" : ""} ${i === events.length - 1 ? "latest" : ""}">
+      <div class="event-head">${speaker ? avatar(speaker, "small") : '<span class="avatar small moderator" aria-hidden="true">◆</span>'}<strong>${esc(e.player ? name(e.player) : "Game moderator")}</strong>${speaker ? `<small class="speaker-model">${esc(modelName(speaker.model))}</small>` : ""}${speaker && (perspective === "researcher" || perspective === speaker.id) ? roleChip(speaker.role) : ""}<small>${phase} · ${esc(title(e.type))}</small>
+      ${e.visibility !== "public" ? '<span class="tag">Private</span>' : ""}<small class="event-index">${esc(e.id)}</small><button type="button" class="inspect-message" aria-label="Inspect surveys at event ${esc(e.id)}" aria-haspopup="dialog">Inspect</button></div>
       <p>${esc(e.text)}</p>${Array.isArray(votes) && votes.length ? `<div class="ballots">${votes.map((v) => `<span>${esc(name(v.player))}: ${v.approve === undefined ? esc(name(v.target)) : v.approve ? "Approve" : "Reject"}</span>`).join("")}</div>` : ""}
       ${["votes", "team-vote"].includes(e.type) ? renderTally(e) : ""}
-      ${e.type === "speech" && Object.hasOwn(e, "yieldTo") ? `<div class="yield-note">${e.yieldTo ? `Yields to <strong>${esc(name(e.yieldTo))}</strong>` : "No yield"}</div>` : ""}
-      <button type="button" class="inspect-message" aria-label="Inspect surveys at event ${esc(e.id)}" aria-haspopup="dialog">Inspect checkpoint</button></article>`;
+      ${e.type === "speech" && Object.hasOwn(e, "yieldTo") ? `<div class="yield-note">${e.yieldTo ? `Yields to <strong>${esc(name(e.yieldTo))}</strong>` : "No yield"}</div>` : ""}</article>`;
   });
   let transcript = rendered.join("");
   if (game.game === "avalon") {
@@ -318,7 +341,7 @@ function renderTranscript() {
   }
   $("#transcript").innerHTML =
     transcript ||
-    `<div class="empty"><span aria-hidden="true">◈</span><h3>The table is set.</h3><p>Press Play replay or Next to reveal the first event.<br>Use Full game to read the complete transcript.</p></div>`;
+    `<div class="empty"><span aria-hidden="true">◈</span><h3>The table is set.</h3><p>Press Play replay, Next, or the <kbd>→</kbd> key to reveal the first event.<br>Use Full game to read the complete transcript.</p></div>`;
   const last = events.at(-1);
   $("#phase").textContent = last
     ? `${game.game === "mafia" ? `Day ${last.day || 1}` : `Mission ${last.mission || 1}`} · ${title(last.type)}`
@@ -444,8 +467,22 @@ function renderInspector() {
       )
       .join("");
 }
+function syncPerspective() {
+  for (const button of document.querySelectorAll("[data-view]"))
+    button.setAttribute("aria-pressed", String(button.dataset.view === perspective));
+  const selected = player(perspective);
+  $("#perspective").value = selected ? perspective : "";
+  $("#perspective").classList.toggle("active", Boolean(selected));
+  $("#perspective-help").textContent =
+    perspective === "spectator"
+      ? "Public events only. Roles stay hidden. Click a player card to see the game through their eyes."
+      : perspective === "researcher"
+        ? "Everything is visible: all roles, private events, urgency scores and belief surveys."
+        : `You see what ${selected.name} (${roleName(selected.role)}) could see: public events plus their own private information.`;
+}
 function render() {
   if (!game) return;
+  syncPerspective();
   const currentChapter =
     game.events[position - 1]?.[game.game === "mafia" ? "day" : "mission"];
   for (const button of $("#chapter-jumps").querySelectorAll("button")) {
@@ -475,7 +512,6 @@ function seek(value) {
 function setPerspective(value) {
   stop();
   perspective = value;
-  $("#perspective").value = value;
   render();
   renderList();
   if (perspective !== "spectator") void loadSurveys();
@@ -503,7 +539,82 @@ for (const tab of document.querySelectorAll("[data-game]"))
   };
 $("#search").oninput = renderList;
 $("#outcome").onchange = renderList;
-$("#perspective").onchange = () => setPerspective($("#perspective").value);
+$("#perspective").onchange = () => {
+  if ($("#perspective").value) setPerspective($("#perspective").value);
+};
+for (const button of document.querySelectorAll("[data-view]"))
+  button.onclick = () => {
+    if (game && $("#replay").getAttribute("aria-busy") !== "true")
+      setPerspective(button.dataset.view);
+  };
+$("#random-game").onclick = async () => {
+  if (!manifest) return;
+  const listed = [...document.querySelectorAll("#game-list [data-id]")].map((card) => card.dataset.id);
+  const pool = listed.length ? listed : manifest.games.filter((g) => g.game === kind).map((g) => g.id);
+  const choices = pool.filter((id) => id !== game?.id);
+  const id = choices[Math.floor(Math.random() * choices.length)] || pool[0];
+  await loadGame(id);
+  document.querySelector(`#game-list [data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" });
+};
+$("#rules-button").onclick = () => {
+  if (!game) return;
+  $("#rules-eyebrow").textContent = `${game.game.toUpperCase()} · GAME RULES`;
+  $("#rules-title").textContent = `How ${title(game.game)} is played`;
+  $("#rules-version").textContent = game.promptVersion || "not recorded";
+  $("#rules-body").innerHTML = String(game.rules || "No rules were recorded for this game.")
+    .split(/\n{2,}/)
+    .map((block) => {
+      const [first, ...rest] = block.split("\n");
+      if (/^\d+\.\s/.test(first))
+        return `<h3>${esc(first)}</h3>${rest.length ? `<p>${rest.map(esc).join("<br>")}</p>` : ""}`;
+      return `<p>${block.split("\n").map(esc).join("<br>")}</p>`;
+    })
+    .join("");
+  $("#rules").showModal();
+};
+const guideKey = "social-lens:hide-quickstart";
+function showGuide(visible, remember = true) {
+  $("#quickstart").hidden = !visible;
+  $("#guide-button").setAttribute("aria-expanded", String(visible));
+  if (!remember) return;
+  try {
+    if (visible) localStorage.removeItem(guideKey);
+    else localStorage.setItem(guideKey, "1");
+  } catch {
+    // Storage can be unavailable (private mode); the guide still toggles.
+  }
+}
+let guideHidden = false;
+try {
+  guideHidden = localStorage.getItem(guideKey) === "1";
+} catch {
+  guideHidden = false;
+}
+showGuide(!guideHidden, false);
+$("#quickstart-close").onclick = () => showGuide(false);
+$("#guide-button").onclick = () => {
+  const visible = $("#quickstart").hidden;
+  showGuide(visible);
+  if (visible) $("#quickstart").scrollIntoView({ block: "nearest", behavior: "smooth" });
+};
+// Keyboard playback: Space plays or pauses, arrow keys step through events.
+document.addEventListener("keydown", (event) => {
+  if (!game || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (document.querySelector("dialog[open]")) return;
+  const target = event.target;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName) || target.isContentEditable) return;
+  if ($("#replay").getAttribute("aria-busy") === "true") return;
+  if (event.key === " " && !["BUTTON", "A", "SUMMARY"].includes(target.tagName)) {
+    event.preventDefault();
+    $("#play").click();
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    $("#next").click();
+  } else if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    $("#previous").click();
+  }
+});
 $("#roster").onclick = (event) => {
   const card = event.target.closest("[data-player]");
   if (card && $("#replay").getAttribute("aria-busy") !== "true")
