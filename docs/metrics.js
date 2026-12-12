@@ -1,4 +1,4 @@
-import { formatMetric, metricRows, chartDomain, trendRows } from "./metrics-data.js?v=metrics-1";
+import { formatMetric, metricRows, chartDomain, trendRows } from "./metrics-data.js?v=ui-4";
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -33,6 +33,8 @@ function renderComparison() {
   const rows = metricRows(data, kind, metric);
   $("#metric-title").textContent = item.label;
   $("#metric-description").textContent = description(metric);
+  $("#metric-leaderboard-link").hidden = metric !== "elo";
+  $("#metric-leaderboard-link a").href = `./leaderboard.html#game=${kind}`;
   const pooled = rows.find(row => row.model === "All models");
   $("#metric-pooled").innerHTML = pooled ? `<strong>${formatMetric(pooled.value, item.unit)}</strong><span>All models · pooled</span>` : "";
   const [lo, hi] = chartDomain(rows, item.unit);

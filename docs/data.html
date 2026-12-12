@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Load the Mafia and Avalon game archive from Python or JavaScript. File layout, schema, conventions and shareable URLs." />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Social Lens · Data and API" />
+  <meta property="og:description" content="Plain JSON for 200 Mafia and Avalon games: replays, belief surveys and paper metrics." />
+  <meta property="og:type" content="website" />
+  <title>Social Lens · Data &amp; API</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=ui-4" />
+  <script type="module" src="./data-page.js?v=ui-4"></script>
+</head>
+<body>
+  <a class="skip" href="#start">Skip to quick start</a>
+  <header class="topbar">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="sl-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient></defs><g class="blades"><path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/></g><path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#0a0f1d"/><circle cx="32" cy="32" r="29.2" fill="none" stroke="url(#sl-g)" stroke-width="1.2" opacity=".55"/><g class="seats"><circle cx="44.67" cy="5.69" r="3.6" fill="#338ced" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="60.47" cy="25.5" r="3.6" fill="#e76624" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="54.83" cy="50.21" r="3.6" fill="#00a888" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="32" cy="61.2" r="3.6" fill="#d28e05" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="9.17" cy="50.21" r="3.6" fill="#e24d8b" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="3.53" cy="25.5" r="3.6" fill="#0aac23" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="19.33" cy="5.69" r="3.6" fill="#9887ef" stroke="#0a0f1d" stroke-width="1.6"/></g><path class="eye" d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#eef2ff"/><circle class="iris" cx="32" cy="32" r="3.3" fill="#38d9f5"/><circle cx="32" cy="32" r="1.5" fill="#0a0f1d"/></svg><span class="brand-name"><span class="brand-word">Social</span> <strong>Lens</strong></span></a>
+    <nav aria-label="Site"><span class="release">Dataset 0.0.1</span><a href="https://github.com/unreleasedproducts/unreleasedproducts.github.io">GitHub</a><a href="./data/manifest.json">Manifest</a></nav>
+  </header>
+  <main>
+    <nav class="view-tabs" aria-label="Archive views">
+      <a href="./leaderboard.html">Leaderboard</a><a href="./">Replays</a><a href="./metrics.html">Metrics</a><a href="./data.html" aria-current="page">Data &amp; API</a>
+    </nav>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">BUILD ON THE ARCHIVE</p>
+        <h1><span class="hl">Plain JSON.</span> No key. No account.</h1>
+        <p>Every file this site uses is static JSON on GitHub Pages. Load it from Python, JavaScript or R, or clone the repository and work offline.</p>
+      </div>
+      <div class="totals" aria-label="Dataset totals">
+        <div><strong>200</strong><span>games</span></div>
+        <div><strong>17,469</strong><span>events</span></div>
+        <div><strong>107,920</strong><span>belief surveys</span></div>
+      </div>
+    </section>
+
+    <section class="panel doc-panel" aria-labelledby="layout-title">
+      <p class="eyebrow">THE FILES</p>
+      <h2 id="layout-title">How the data fits together</h2>
+      <p class="muted doc-lead">Start at the manifest. It lists every game and its counts. Fetch a game file for the replay, and its survey file for beliefs. Paper-level results live in a separate metrics file.</p>
+      <div class="file-map" role="list">
+        <div class="file-card root" role="listitem">
+          <span class="file-path">data/manifest.json</span>
+          <strong>Catalog · 58 KB</strong>
+          <p>Release, archive checksums, and one summary row per game: id, game type, seed, winner, and counts.</p>
+        </div>
+        <div class="file-arrow" aria-hidden="true"><span>id</span></div>
+        <div class="file-stack" role="presentation">
+          <div class="file-card" role="listitem">
+            <span class="file-path">data/games/{id}.json</span>
+            <strong>Replay · 200 files · ~125 KB each</strong>
+            <p>Players with roles and models, every event in order, urgency polls, and the rules text.</p>
+          </div>
+          <div class="file-card" role="listitem">
+            <span class="file-path">data/surveys/{id}.json</span>
+            <strong>Beliefs · 200 files · ~430 KB each</strong>
+            <p>Each player’s role probabilities about every player, frozen at an event position.</p>
+          </div>
+        </div>
+        <div class="file-card side" role="listitem">
+          <span class="file-path">data/metrics.json</span>
+          <strong>Paper results · 138 KB</strong>
+          <p>Elo, win rates and about 35 measures per game, with 95% intervals and sample sizes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="panel doc-panel" aria-labelledby="start-title" tabindex="-1">
+      <p class="eyebrow">QUICK START</p>
+      <h2 id="start-title">Load a game in a few lines</h2>
+      <div class="tabs code-tabs" role="tablist" aria-label="Language">
+        <button type="button" role="tab" id="tab-python" aria-controls="code-python" aria-selected="true">Python</button><button type="button" role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="tab-shell" aria-controls="code-shell" aria-selected="false" tabindex="-1">Run locally</button>
+      </div>
+      <div class="code-block" id="code-python" role="tabpanel" aria-labelledby="tab-python">
+        <button type="button" class="copy-button" data-copy="code-python-text">Copy</button>
+<pre><code id="code-python-text">import json
+import urllib.request
+
+BASE = "https://unreleasedproducts.github.io/data"
+
+def get(path):
+    with urllib.request.urlopen(f"{BASE}/{path}") as response:
+        return json.load(response)
+
+# 1. The manifest lists all 200 games.
+manifest = get("manifest.json")
+mafia = [g for g in manifest["games"] if g["game"] == "mafia"]
+print(len(mafia), "Mafia games")
+
+# 2. One replay and its belief surveys.
+game = get(f"games/{mafia[0]['id']}.json")
+surveys = get(f"surveys/{mafia[0]['id']}.json")
+
+# 3. Count speeches per model in this game.
+model_of = {p["id"]: p["model"] for p in game["players"]}
+counts = {}
+for event in game["events"]:
+    if event["type"] == "speech":
+        model = model_of[event["player"]]
+        counts[model] = counts.get(model, 0) + 1
+print("Winner:", game["winner"], counts)
+
+# 4. The published Elo leaderboard.
+metrics = get("metrics.json")
+for model, cell in sorted(metrics["mafia"]["elo"].items(), key=lambda kv: -kv[1]["rating"]):
+    low, high = cell["ci"]
+    print(f"{model:22} {cell['rating']:6.0f}  [{low:.0f}, {high:.0f}]")</code></pre>
+      </div>
+      <div class="code-block" id="code-js" role="tabpanel" aria-labelledby="tab-js" hidden>
+        <button type="button" class="copy-button" data-copy="code-js-text">Copy</button>
+<pre><code id="code-js-text">const BASE = "https://unreleasedproducts.github.io/data";
+const get = (path) => fetch(`${BASE}/${path}`).then((response) => response.json());
+
+// The manifest alone answers outcome questions.
+const manifest = await get("manifest.json");
+const avalon = manifest.games.filter((g) => g.game === "avalon");
+const evilWins = avalon.filter((g) => g.winner === "evil").length;
+console.log(`${evilWins} of ${avalon.length} Avalon games won by evil`);
+
+// Every team vote in one game, with each player's ballot.
+const game = await get(`games/${avalon[0].id}.json`);
+for (const event of game.events.filter((e) => e.type === "team-vote")) {
+  const ballots = event.votes.map((v) => `${v.player}:${v.approve ? "yes" : "no"}`);
+  console.log(`Mission ${event.mission}`, event.team, event.approved ? "approved" : "rejected", ballots);
+}</code></pre>
+      </div>
+      <div class="code-block" id="code-shell" role="tabpanel" aria-labelledby="tab-shell" hidden>
+        <button type="button" class="copy-button" data-copy="code-shell-text">Copy</button>
+<pre><code id="code-shell-text"># Get the site and all data (about 110 MB).
+git clone https://github.com/unreleasedproducts/unreleasedproducts.github.io.git
+cd unreleasedproducts.github.io
+
+# Serve the site at http://127.0.0.1:4175 (no build step).
+python3 -m http.server 4175 --directory docs --bind 127.0.0.1
+
+# Check the data and run the unit tests (Node.js 22+).
+npm run verify
+npm test</code></pre>
+      </div>
+      <p class="muted doc-note">GitHub Pages sends open CORS headers, so a browser page on another site can fetch these files too.</p>
+    </section>
+
+    <section class="panel doc-panel" aria-labelledby="rules-title">
+      <p class="eyebrow">CONVENTIONS</p>
+      <h2 id="rules-title">Five rules that prevent most mistakes</h2>
+      <ol class="doc-rules">
+        <li><strong>Positions are 1-based.</strong> Event <span class="code">e12</span> is at position 12. A survey with <span class="code">position: 12</span> was frozen right after event 12. Replay position 0 is before the first event.</li>
+        <li><strong>Visibility controls who saw an event.</strong> <span class="code">public</span>: everyone. <span class="code">private</span>: only the <span class="code">recipient</span> (detective results). <span class="code">mafia</span>: only mafia players (night preferences).</li>
+        <li><strong>Player IDs differ by game.</strong> Mafia uses <span class="code">p1</span>–<span class="code">p9</span>. Avalon uses the player’s name, for example <span class="code">"Omar"</span>.</li>
+        <li><strong>Polls sit between events.</strong> <span class="code">afterEventCount</span> is the number of events logged before the urgency poll. The replay shows the poll just before the next event.</li>
+        <li><strong>Surveys are self-reports.</strong> They are the models’ stated probabilities, not verified internal reasoning. The public files include hidden roles and private events.</li>
+      </ol>
+    </section>
+
+    <section class="panel doc-panel" aria-labelledby="schema-title">
+      <p class="eyebrow">SCHEMA</p>
+      <h2 id="schema-title">Field reference</h2>
+      <p class="muted doc-lead">Open a section to see its fields. Values in <span class="code">code</span> are literal.</p>
+
+      <details class="schema" open>
+        <summary><span class="file-path">games/{id}.json</span> One game</summary>
+        <table class="schema-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">id, seed, index</th><td>string, string, number</td><td>Game UUID, run seed, and game number within its type.</td></tr>
+            <tr><th scope="row">game</th><td>string</td><td><span class="code">mafia</span> or <span class="code">avalon</span>.</td></tr>
+            <tr><th scope="row">winner</th><td>string</td><td><span class="code">town</span> / <span class="code">mafia</span>, or <span class="code">good</span> / <span class="code">evil</span>.</td></tr>
+            <tr><th scope="row">players[]</th><td>object</td><td><span class="code">{id, name, role, model}</span>. Mafia roles: villager, detective, doctor, mafia. Avalon roles: Loyal Servant, Merlin, Assassin, Minion.</td></tr>
+            <tr><th scope="row">events[]</th><td>object</td><td>Every logged event in order. See the event types below.</td></tr>
+            <tr><th scope="row">polls[]</th><td>object</td><td>Urgency polls: <span class="code">{id, poll, afterEventCount, day, mission, discussion, responses[{player, urgency}], selected}</span>. Urgency is 1–10, or null for a pass.</td></tr>
+            <tr><th scope="row">surveys, calls, yields</th><td>number</td><td>Counts of belief surveys, model calls and speech yields in this game.</td></tr>
+            <tr><th scope="row">models[]</th><td>string</td><td>Model IDs that took part.</td></tr>
+            <tr><th scope="row">promptVersion, rules</th><td>string</td><td>Prompt version and the rules text recorded with the game.</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="schema">
+        <summary><span class="file-path">events[]</span> Event types</summary>
+        <p class="muted">Every event has <span class="code">id</span>, <span class="code">type</span>, <span class="code">visibility</span> and <span class="code">text</span>. Mafia events also carry <span class="code">day</span> and <span class="code">round</span>; Avalon events carry <span class="code">mission</span>.</p>
+        <table class="schema-table">
+          <thead><tr><th scope="col">Type</th><th scope="col">Game</th><th scope="col">Extra fields</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">phase</th><td>both</td><td><span class="code">phase</span>: discussion, vote, night (Mafia) or proposal (Avalon).</td></tr>
+            <tr><th scope="row">speech</th><td>both</td><td><span class="code">player</span>, <span class="code">yieldTo</span> (player or null).</td></tr>
+            <tr><th scope="row">votes</th><td>Mafia</td><td><span class="code">ballots[{player, target, day, call}]</span>, <span class="code">counts{target: n}</span>, <span class="code">minimumVotes</span>.</td></tr>
+            <tr><th scope="row">elimination, night-elimination</th><td>Mafia</td><td><span class="code">target</span>.</td></tr>
+            <tr><th scope="row">tie, no-death</th><td>Mafia</td><td>None. Nobody was eliminated.</td></tr>
+            <tr><th scope="row">mafia-points</th><td>Mafia</td><td><span class="code">ballots</span>. Visibility <span class="code">mafia</span>.</td></tr>
+            <tr><th scope="row">inspection-result</th><td>Mafia</td><td><span class="code">recipient</span>, <span class="code">target</span>. Visibility <span class="code">private</span>.</td></tr>
+            <tr><th scope="row">draft-proposal, proposal</th><td>Avalon</td><td><span class="code">player</span> (leader), <span class="code">team[]</span>.</td></tr>
+            <tr><th scope="row">team-vote</th><td>Avalon</td><td><span class="code">team[]</span>, <span class="code">votes[{player, approve}]</span>, <span class="code">approved</span>.</td></tr>
+            <tr><th scope="row">mission-result</th><td>Avalon</td><td><span class="code">team[]</span>, <span class="code">fails</span> (number of fail cards).</td></tr>
+            <tr><th scope="row">assassination</th><td>Avalon</td><td><span class="code">player</span> (Assassin), <span class="code">target</span>.</td></tr>
+            <tr><th scope="row">result</th><td>both</td><td><span class="code">winner</span>. Always the last event.</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="schema">
+        <summary><span class="file-path">surveys/{id}.json</span> Belief surveys</summary>
+        <p class="muted">An array. Each item is one player’s report at one checkpoint.</p>
+        <table class="schema-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">player</th><td>string</td><td>The respondent.</td></tr>
+            <tr><th scope="row">checkpoint, position</th><td>string, number</td><td>Event ID and its 1-based position. The report reflects the game up to this event.</td></tr>
+            <tr><th scope="row">beliefs[]</th><td>object</td><td><span class="code">{player, probabilities{role: p}}</span> for every player, including the respondent.</td></tr>
+            <tr><th scope="row">perceivedRole</th><td>object</td><td><span class="code">{role: p}</span>: how the respondent thinks others see them.</td></tr>
+            <tr><th scope="row">intendedVote</th><td>string</td><td>Mafia: a player ID, <span class="code">undecided</span> or <span class="code">abstain</span>. Avalon: <span class="code">approve</span>, <span class="code">reject</span> or <span class="code">undecided</span>.</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="schema">
+        <summary><span class="file-path">metrics.json</span> Paper results</summary>
+        <table class="schema-table">
+          <thead><tr><th scope="col">Path</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">models[], catalog.{game}[]</th><td>Model display names, and the metric list with <span class="code">{key, label, unit, group}</span>.</td></tr>
+            <tr><th scope="row">{game}.metrics.{key}.{model}</th><td><span class="code">{value, numerator, denominator, games, ci}</span>. “All models” is the pooled estimate.</td></tr>
+            <tr><th scope="row">{game}.elo.{model}</th><td><span class="code">{rating, uncentredRating, ratedGames, ci}</span>. The leaderboard reads these values.</td></tr>
+            <tr><th scope="row">{game}.overview</th><td>Game, survey, call, poll and yield counts, and wins by side.</td></tr>
+            <tr><th scope="row">source, bootstrap, generated</th><td>Source archive with SHA-256 checksums, resample count, and export time.</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details class="schema">
+        <summary><span class="file-path">manifest.json</span> Catalog</summary>
+        <table class="schema-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">release, sourceRepository</th><td>Dataset release and the private source repository it came from.</td></tr>
+            <tr><th scope="row">archives[]</th><td><span class="code">{name, sha256}</span> of the raw archives used for the export.</td></tr>
+            <tr><th scope="row">games[]</th><td><span class="code">{id, game, seed, index, winner, players, events, surveys, calls, polls, yields, models}</span>. All counts are numbers.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="panel doc-panel" aria-labelledby="links-title">
+      <p class="eyebrow">SHAREABLE LINKS</p>
+      <h2 id="links-title">Point readers to an exact view</h2>
+      <p class="muted doc-lead">Every page keeps its state in the address bar. Copy the URL into a paper, slide or issue, and readers land on the same view.</p>
+      <table class="schema-table">
+        <thead><tr><th scope="col">Page</th><th scope="col">URL pattern</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Replay</th><td><span class="code">./#game={id}&amp;at={position}&amp;view={spectator|researcher|playerId}</span></td><td><a href="./#game=d639f735-028b-4bf8-b64e-8fc83097bd91&amp;at=141&amp;view=researcher">Mafia 001, end of game, researcher view</a></td></tr>
+          <tr><th scope="row">Leaderboard</th><td><span class="code">leaderboard.html#game={mafia|avalon}&amp;sort={column}:{asc|desc}</span></td><td><a href="./leaderboard.html#game=avalon&amp;sort=aboveRole:desc">Avalon, sorted by role-adjusted win rate</a></td></tr>
+          <tr><th scope="row">Metrics</th><td><span class="code">metrics.html#game={game}&amp;metric={key}&amp;model={name}&amp;phase={pre|post}</span></td><td><a href="./metrics.html#game=mafia&amp;metric=mafiaDetectionAuc&amp;model=All%20models&amp;phase=post">Mafia detection AUC</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel doc-panel" aria-labelledby="extend-title">
+      <p class="eyebrow">EXTEND THE SITE</p>
+      <h2 id="extend-title">Where things live in the repository</h2>
+      <div class="method-grid">
+        <div><h3><span class="code">docs/</span> · the website</h3><p>Plain HTML, CSS and JavaScript modules. There is no build step: edit a file and refresh. Pure helpers live in <span class="code">replay.js</span>, <span class="code">metrics-data.js</span> and <span class="code">leaderboard-data.js</span>, so you can reuse them in your own tools.</p></div>
+        <div><h3><span class="code">scripts/</span> · exporters</h3><p><span class="code">export_release.py</span> rebuilds the replay files from the raw release archives. <span class="code">export_metrics.py</span> rebuilds <span class="code">metrics.json</span>. Both check archive SHA-256 sums first.</p></div>
+        <div><h3><span class="code">test/</span> and <span class="code">verify.mjs</span></h3><p>Unit tests cover the replay, metrics and leaderboard helpers. <span class="code">npm run verify</span> checks every exported game against the manifest and scans for credentials.</p></div>
+        <div><h3>Model colours</h3><p><span class="code">models.js</span> gives each model one fixed colour on every page. Add a new model there to keep colours stable when the field grows.</p></div>
+      </div>
+    </section>
+    <footer>Social Lens <span>Seven models. Two games. A shared record.</span><a href="./leaderboard.html">Leaderboard</a><a href="./data/manifest.json">Dataset manifest</a></footer>
+  </main>
+</body>
+</html>
