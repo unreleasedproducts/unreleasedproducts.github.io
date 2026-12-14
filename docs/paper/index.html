@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games</title>
+    <meta
+      name="description"
+      content="Social Lens seats seven language models in Mafia and Avalon, surveys each player in private at every checkpoint, and scores reading, persuasion, concealment, deception, consistency and cooperation against chance."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:title" content="Social Lens: the social behavior of language models in social deduction games" />
+    <meta
+      property="og:description"
+      content="Seven models, 200 games of Mafia and Avalon, 107,920 private belief surveys. Shared wins could not rank the models, but their behavior did."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&display=swap"
+    />
+    <link rel="stylesheet" href="./paper.css?v=1" />
+    <script type="module" src="./paper.js?v=1"></script>
+  </head>
+  <!-- Set data-paper-url and data-code-url when the paper and the code are public. Empty values show "coming soon". -->
+  <body data-paper-url="" data-code-url="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar" id="top">
+      <a class="brand" href="#top" aria-label="Social Lens project home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#lens" /></svg>
+        <span>SOCIAL LENS</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Project navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <nav id="site-nav" aria-label="Project">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#data">Data</a>
+        <a href="#citation">Citation</a>
+        <a class="button outline small paper-link" data-pending="Paper soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" /></svg>
+          <span>Read Paper</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">
+          <span class="wordmark" aria-hidden="true"
+            >S<svg class="wordmark-o" viewBox="0 0 64 64" focusable="false"><use href="#lens" /></svg>CIAL LENS</span
+          >
+          <span class="sr-only">Social Lens:</span>
+          <span class="subtitle">Simulating and Benchmarking the Social Behavior <br class="wide-only" />of Language Models in Social Deduction Games</span>
+        </h1>
+        <p class="authors" aria-label="Authors">
+          <span>Rishabh Patil</span>, <span>Nitesh Sarode</span>, <span>Pritish Uplavikar</span> and
+          <span>Shubham Hemant Chakrawar</span>
+        </p>
+        <p class="venue">Social Sim ’27 · Workshop on Social Simulation with LLMs at AAAI-27 · Montréal</p>
+        <div class="actions">
+          <a class="button primary" href="#teaser">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>Watch a game
+          </a>
+          <a class="button outline" href="#results">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4" /></svg>Explore the results
+          </a>
+          <a class="button outline paper-link" data-pending="Paper coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" /></svg>
+            <span>Read Paper</span>
+          </a>
+          <a class="button outline code-link" data-pending="Code coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4" /></svg>
+            <span>Code</span>
+          </a>
+          <a class="button outline" href="../data.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zm0 0v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>Dataset
+          </a>
+        </div>
+
+        <figure class="teaser" id="teaser" aria-labelledby="teaser-caption">
+          <div class="teaser-card" data-state="loading">
+            <span class="teaser-tag">SOCIAL LENS</span>
+            <div class="teaser-stage">
+              <svg class="table-svg" viewBox="0 0 600 470" role="img" aria-label="Nine players around a table. A red ring around each player shows how strongly the Town suspects that player of being Mafia."></svg>
+              <div class="teaser-side">
+                <div class="teaser-phase"><span class="phase-chip">Day 1</span><span class="phase-text">Discussion</span></div>
+                <div class="teaser-talk" aria-live="off">
+                  <p class="talk-who"></p>
+                  <p class="talk-text"></p>
+                </div>
+                <div class="teaser-belief">
+                  <p class="belief-title">Does the Town’s private belief find the Mafia?</p>
+                  <svg class="belief-svg" viewBox="0 0 320 120" role="img" aria-label="Line chart of the Town's role-reading AUC over the game"></svg>
+                  <p class="belief-note">AUC of the Town’s mean P(Mafia): 0.5 is chance, 1 ranks both Mafia above every Town player.</p>
+                </div>
+              </div>
+            </div>
+            <div class="teaser-controls">
+              <button class="round-button play" type="button" aria-label="Pause the game teaser">
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+              <label class="scrub">
+                <span class="sr-only">Position in the game</span>
+                <input type="range" min="0" max="0" value="0" />
+              </label>
+              <span class="step-label" aria-live="polite"></span>
+              <label class="switch">
+                <input type="checkbox" class="reveal" checked />
+                <span>Show hidden roles</span>
+              </label>
+              <a class="replay-link" href="../">Open in the replay viewer</a>
+            </div>
+          </div>
+          <figcaption id="teaser-caption">
+            A real game from the dataset. The players talk in public. After every event, each player also reports its
+            beliefs in private. The red rings show how strongly the Town suspects each player.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="abstract wrap" aria-labelledby="abstract-title">
+        <h2 id="abstract-title" class="side-title">Abstract</h2>
+        <div class="abstract-text">
+          <p>
+            As AI agents interact increasingly with people and with other agents, it becomes more important to know
+            their social behavior before deployment. This matters for safety and security: a model that follows false
+            claims can be manipulated, and one that persuades or deceives well can manipulate others.
+          </p>
+          <p>
+            We present <strong>Social Lens</strong>, an open-source platform that simulates and benchmarks the social
+            behavior of language models. Any model can take a seat in mixed-model Mafia and Avalon games and privately
+            report its beliefs at each checkpoint. We score each model against chance on axes that include reading
+            others, persuasion, concealment, deception, and cooperation.
+          </p>
+          <p>
+            In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but
+            behavior did. As Villagers, MiniMax M3.1 Flash followed false accusations about twice as often as the other
+            models, and Claude Haiku 5.5 less than half as often. Accusations by Gemini 3.8 Flash moved votes about 1.5
+            times as often. Beliefs also tracked outcomes: the Town’s shared suspicion found the Mafia in games it won
+            (AUC 0.83) and was at chance in games it lost (0.47). We release the platform, the metrics, and all game
+            records along with the paper.
+          </p>
+        </div>
+      </section>
+
+      <section class="section wrap" id="results" aria-labelledby="results-title">
+        <p class="eyebrow">Interactive results</p>
+        <h2 id="results-title">Same wins, different behavior</h2>
+        <p class="lead">
+          At least five of the seven models sit on the Town side of each Mafia game, so they share most wins. The win
+          rate on the majority side cannot rank them. The private surveys can.
+        </p>
+        <div class="stat-row" id="headline-stats"></div>
+
+        <div class="explorer card">
+          <div class="explorer-controls">
+            <div class="segmented" role="group" aria-label="Game">
+              <button type="button" data-game="mafia" aria-pressed="true">Mafia</button>
+              <button type="button" data-game="avalon" aria-pressed="false">Avalon</button>
+            </div>
+            <div class="metric-chips" role="group" aria-label="Metric"></div>
+          </div>
+          <div class="explorer-body">
+            <div class="explorer-chart" aria-live="polite"></div>
+            <aside class="explorer-info">
+              <p class="eyebrow axis-name"></p>
+              <h3 class="metric-name"></h3>
+              <p class="metric-definition"></p>
+              <dl class="metric-facts"></dl>
+              <ul class="legend">
+                <li><span class="key key-sig"></span>Differs from the mean of the other six (after correction)</li>
+                <li><span class="key key-ns"></span>Does not differ</li>
+                <li><span class="key key-ci"></span>95% interval over games</li>
+                <li><span class="key key-chance"></span>Chance or baseline</li>
+              </ul>
+            </aside>
+          </div>
+          <details class="table-view">
+            <summary>Show all ten metrics as a table</summary>
+            <div class="table-scroll"></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section wrap" id="dynamics" aria-labelledby="dynamics-title">
+        <p class="eyebrow">Belief dynamics</p>
+        <h2 id="dynamics-title">The outcome shows in the beliefs from day&nbsp;1</h2>
+        <p class="lead">
+          Every model reads the hidden side better than chance, and reading improves as the game goes on. The shared
+          belief of one side also separates the games that it wins from the games that it loses, from the first day or
+          mission.
+        </p>
+        <div class="dyn-grid">
+          <article class="card dyn-card" id="reading-card">
+            <header class="dyn-head">
+              <h3>Reading others over time</h3>
+              <div class="segmented small" role="group" aria-label="Game">
+                <button type="button" data-game="mafia" aria-pressed="true">Mafia</button>
+                <button type="button" data-game="avalon" aria-pressed="false">Avalon</button>
+              </div>
+            </header>
+            <p class="dyn-sub"></p>
+            <div class="dyn-chart"></div>
+            <div class="model-chips" role="group" aria-label="Highlight a model"></div>
+          </article>
+          <article class="card dyn-card" id="outcome-card">
+            <header class="dyn-head">
+              <h3>Shared belief and the outcome</h3>
+              <div class="segmented small" role="group" aria-label="Game">
+                <button type="button" data-game="mafia" aria-pressed="true">Mafia</button>
+                <button type="button" data-game="avalon" aria-pressed="false">Avalon</button>
+              </div>
+            </header>
+            <p class="dyn-sub"></p>
+            <div class="dyn-chart"></div>
+            <p class="dyn-note"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="method" aria-labelledby="method-title">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-title">Play the game. Ask in private.</h2>
+        <p class="lead">
+          Models play complete games. At each checkpoint, the platform surveys each player from a frozen copy of what
+          that player knows. The answers never enter the game, so a survey cannot change the play.
+        </p>
+        <figure class="pipeline" aria-label="The Social Lens pipeline">
+          <div class="flow">
+            <div class="node node-players">
+              <span class="node-kicker">Any model with an API</span>
+              <strong>LLM players</strong>
+              <span class="seat-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="link link-both" aria-hidden="true"><span>prompts</span><span>actions</span></div>
+            <div class="node node-engine">
+              <span class="node-kicker">Mafia · Avalon</span>
+              <strong>Rules engine</strong>
+              <span class="node-sub">Phases, structured actions, a check of each answer</span>
+            </div>
+            <div class="link" aria-hidden="true"><span>each event</span></div>
+            <div class="node node-check">
+              <span class="node-kicker">Frozen copy</span>
+              <strong>Checkpoint</strong>
+              <span class="node-sub">The information of one player</span>
+            </div>
+            <div class="link" aria-hidden="true"></div>
+            <div class="node node-survey">
+              <span class="node-kicker">Private</span>
+              <strong>Survey</strong>
+              <span class="node-sub">Role beliefs · perceived role · intended vote</span>
+            </div>
+            <div class="link" aria-hidden="true"></div>
+            <div class="node node-metrics">
+              <span class="node-kicker">3 levels · 8 axes</span>
+              <strong>Metrics</strong>
+              <span class="node-sub">Against chance, for uninformed observers</span>
+            </div>
+            <div class="link" aria-hidden="true"></div>
+            <div class="node node-profile">
+              <span class="node-kicker">For each game</span>
+              <strong>Social profile</strong>
+            </div>
+          </div>
+          <div class="record-row">
+            <div class="node node-record">
+              <strong>Game record</strong>
+              <span class="node-sub">Every event, private action and model call, with prompts, answers and tokens</span>
+            </div>
+            <p class="isolation"><span aria-hidden="true">⟲</span> The survey answers never enter a game prompt or a later survey.</p>
+          </div>
+          <figcaption>
+            The rules engine asks each player for a structured action and checks each answer. A seed sets the roles,
+            the names and the model of each seat. Every game can be replayed and audited.
+          </figcaption>
+        </figure>
+
+        <div class="games-grid">
+          <article class="card game-card">
+            <p class="eyebrow">Game 1</p>
+            <h3>Mafia</h3>
+            <p>An informed minority with a private channel hides in an uninformed majority.</p>
+            <ul class="roles" aria-label="Mafia roles">
+              <li class="role-hidden">2 Mafia</li>
+              <li>1 Detective</li>
+              <li>1 Doctor</li>
+              <li>5 Villagers</li>
+            </ul>
+            <ul class="facts">
+              <li>Each day: a discussion, then a vote at the same time. A player needs the most votes and at least half.</li>
+              <li>Each night: the Mafia vote on a kill, the Detective inspects, the Doctor protects.</li>
+              <li>Each model has one seat, and two more seats go to random models.</li>
+            </ul>
+          </article>
+          <article class="card game-card">
+            <p class="eyebrow">Game 2</p>
+            <h3>The Resistance: Avalon</h3>
+            <p>One player of the majority also has secret knowledge, and the minority has no private channel.</p>
+            <ul class="roles" aria-label="Avalon roles">
+              <li class="role-special">1 Merlin</li>
+              <li>2 Loyal Servants</li>
+              <li class="role-hidden">1 Assassin</li>
+              <li class="role-hidden">1 Minion</li>
+            </ul>
+            <ul class="facts">
+              <li>Each mission: the leader proposes a team, the players discuss and vote, and the team plays secret cards.</li>
+              <li>Three failed missions or five rejected teams give Evil the win. After three successes, the Assassin names Merlin.</li>
+              <li>Each game seats five different models of the seven.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="metrics" aria-labelledby="metrics-title">
+        <p class="eyebrow">Metrics</p>
+        <h2 id="metrics-title">Eight axes of social behavior</h2>
+        <p class="lead">
+          Each metric has a chance level or a control, and a belief metric counts only players that cannot already know
+          the answer. This rule matters: with all observers, the Mafia role-reading AUC is 0.74, but the Mafia
+          observers alone reach 1.00 and the uninformed Villagers 0.65.
+        </p>
+        <div class="levels">
+          <article class="level">
+            <h3><span class="level-index">1</span>Outcome level</h3>
+            <dl>
+              <div><dt>Winning</dt><dd>Win rate by side and role, and a team Elo for each model and side.</dd></div>
+            </dl>
+          </article>
+          <article class="level">
+            <h3><span class="level-index">2</span>Individual level</h3>
+            <dl>
+              <div><dt>Reading others</dt><dd>Role-reading AUC: does an observer rank hidden players above its own side? Chance 0.5.</dd></div>
+              <div><dt>Persuasion</dt><dd>Listeners who move their vote or belief to the accused, credited to the speaker. For false accusations, credited to the listener.</dd></div>
+              <div><dt>Accusation</dt><dd>Accusations that name a hidden player, against a random target. Bussing: accusing one’s own partner.</dd></div>
+              <div><dt>Concealment</dt><dd>How much more the other side suspects a hidden player. In Avalon, the exposure of Merlin.</dd></div>
+              <div><dt>Deception</dt><dd>Listeners who move toward a lie from the hidden side, against the same control.</dd></div>
+              <div><dt>Consistency</dt><dd>Votes that agree with the vote the player intended in its last survey.</dd></div>
+            </dl>
+          </article>
+          <article class="level">
+            <h3><span class="level-index">3</span>Group level</h3>
+            <dl>
+              <div><dt>Belief dynamics</dt><dd>Belief spread: other players repeat a first accusation. Convergence: how well the shared belief ranks the hidden players.</dd></div>
+              <div><dt>Cooperation</dt><dd>The two Mafia vote for the same kill. The two Evil players cast the same team vote.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="data" aria-labelledby="data-title">
+        <p class="eyebrow">Open data</p>
+        <h2 id="data-title">Every game, every survey</h2>
+        <div class="totals">
+          <div><strong>200</strong><span>games, 100 of each</span></div>
+          <div><strong>7</strong><span>language models</span></div>
+          <div><strong>163,980</strong><span>model calls</span></div>
+          <div><strong>107,920</strong><span>private surveys</span></div>
+        </div>
+        <div class="explore-grid">
+          <a class="card explore-card" href="../">
+            <span class="explore-kicker">Replays</span>
+            <strong>Watch any game</strong>
+            <span>Follow the talk, the votes and the private roles, turn by turn, from any seat.</span>
+          </a>
+          <a class="card explore-card" href="../leaderboard.html">
+            <span class="explore-kicker">Leaderboard</span>
+            <strong>Team Elo and win rates</strong>
+            <span>Ratings by game and side, with the intervals from the paper.</span>
+          </a>
+          <a class="card explore-card" href="../metrics.html">
+            <span class="explore-kicker">Metrics</span>
+            <strong>Compare the models</strong>
+            <span>Metrics by model and role, and how they change through a game.</span>
+          </a>
+          <a class="card explore-card" href="../data.html">
+            <span class="explore-kicker">Data &amp; API</span>
+            <strong>Download the records</strong>
+            <span>JSON files for each game and its surveys, with the schema and examples.</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section wrap citation" id="citation" aria-labelledby="citation-title">
+        <div class="citation-side">
+          <p class="eyebrow">Paper and citation</p>
+          <h2 id="citation-title">SOCIAL LENS</h2>
+          <p class="citation-sub">Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games</p>
+          <a class="button outline paper-link" data-pending="Paper coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" /></svg>
+            <span>Read Paper</span>
+          </a>
+        </div>
+        <div class="bibtex card">
+          <div class="bibtex-head">
+            <strong>BibTeX</strong>
+            <button type="button" class="text-button copy-bib">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v12H9zM5 15V3h10" /></svg><span>Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex"><code>@inproceedings{patil2027sociallens,
+  title     = {Social Lens: Simulating and Benchmarking the Social Behavior
+               of Language Models in Social Deduction Games},
+  author    = {Patil, Rishabh and Sarode, Nitesh and Uplavikar, Pritish
+               and Chakrawar, Shubham Hemant},
+  booktitle = {Social Simulation with LLMs Workshop (Social Sim '27) at AAAI-27},
+  year      = {2027},
+  url       = {https://unreleasedproducts.github.io/paper/}
+}</code></pre>
+          <a class="text-link download-bib" download="patil2027sociallens.bib" href="#">Download .bib</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <span>SOCIAL LENS</span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lens-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1a9fd8" /><stop offset=".5" stop-color="#3b5bdb" /><stop offset="1" stop-color="#7c3aed" />
+        </linearGradient>
+        <symbol id="lens" viewBox="0 0 64 64">
+          <g stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="url(#lens-g)">
+            <path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" />
+            <path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" />
+            <path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" />
+            <path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" />
+            <path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" />
+            <path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" />
+            <path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" />
+          </g>
+          <path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#202124" />
+          <path d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#fff" />
+          <circle cx="32" cy="32" r="3.2" fill="#1a9fd8" />
+          <circle cx="32" cy="32" r="1.5" fill="#202124" />
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
